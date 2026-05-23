@@ -1,0 +1,17 @@
+name: Ultra Burn
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  burn:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Max CPU burn (10 minutes)
+        run: |
+          end=$((SECONDS+600))
+          while [ $SECONDS -lt $end ]; do
+            openssl rand -base64 99999 > /dev/null
+          done
